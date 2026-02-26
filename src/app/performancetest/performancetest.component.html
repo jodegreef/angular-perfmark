@@ -1,0 +1,28 @@
+<div class="performance-test-container">
+  <h1>Performance Test</h1>
+  
+  <button (click)="startPerformanceTest()" [disabled]="isLoading" class="start-button">
+    {{ isLoading ? 'Testing...' : 'Start Performance Test' }}
+  </button>
+
+  <div *ngIf="isLoading" class="loading">
+    <p>Running performance test... (simulating 5-second API call)</p>
+  </div>
+
+  <div *ngIf="testCompleted" class="results">
+    <h2>✓ Test Complete</h2>
+    
+    <div *ngIf="initialMeasurement" class="measurement">
+      <h3>Initial Mark</h3>
+      <p><strong>Timestamp:</strong> {{ initialMeasurement.startTime }}ms</p>
+    </div>
+
+    <div *ngIf="finalMeasurement" class="measurement">
+      <h3>Performance Measurement</h3>
+      <p><strong>Duration:</strong> {{ finalMeasurement.duration }}ms</p>
+      <p><strong>Start Time:</strong> {{ finalMeasurement.startTime }}ms</p>
+    </div>
+
+    <button (click)="startPerformanceTest()" class="start-button">Run Another Test</button>
+  </div>
+</div>
